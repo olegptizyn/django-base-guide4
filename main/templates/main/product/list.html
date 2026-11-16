@@ -1,0 +1,118 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}Товары{% endif %}
+{% endblock %}
+    
+{% block content %}
+     <!-- Основной контент -->
+    <div class="container mb-5">
+        <div class="row g-4">
+            <h2>{% if category %}{{ category.name }}{% else %}Все товары{% endif %}</h2> 
+            <!-- Боковая панель: Фильтры -->
+            <aside class="col-lg-3">
+                <div class="card shadow-sm filter-sidebar p-3 bg-white rounded">
+                    <h5 class="mb-3 fw-bold">Фильтры</h5>
+                    
+                    <!-- Категории -->
+                    <div class="mb-4">
+                        <h6 class="fw-semibold text-muted">Категории</h6>
+                        <div class="form-check mb-1">
+                            <input class="form-check-input" type="checkbox" id="cat1" checked>
+                            <label class="form-check-label" href="#cat1">Электроника</label>
+                        </div>
+                        <div class="form-check mb-1">
+                            <input class="form-check-input" type="checkbox" id="cat2">
+                            <label class="form-check-label" href="#cat2">Одежда и обувь</label>
+                        </div>
+                        <div class="form-check mb-1">
+                            <input class="form-check-input" type="checkbox" id="cat3">
+                            <label class="form-check-label" href="#cat3">Аксессуары</label>
+                        </div>
+                    </div>
+
+                    <!-- Цена -->
+                    <div class="mb-4">
+                        <h6 class="fw-semibold text-muted">Цена, ₽</h6>
+                        <div class="d-flex gap-2">
+                            <input type="number" class="form-control form-control-sm" placeholder="от 0">
+                            <input type="number" class="form-control form-control-sm" placeholder="до 50 000">
+                        </div>
+                    </div>
+
+                    <!-- Бренд -->
+                    <div class="mb-4">
+                        <h6 class="fw-semibold text-muted">Бренд</h6>
+                        <select class="form-select form-select-sm">
+                            <option selected>Все бренды</option>
+                            <option>Apple</option>
+                            <option>Samsung</option>
+                            <option>Xiaomi</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary w-100 btn-sm">Применить</button>
+                    <button class="btn btn-link w-100 btn-sm text-muted mt-2 text-decoration-none">Сбросить</button>
+                </div>
+            </aside>
+
+            <!-- Список товаров -->
+            <main class="col-lg-9">
+                
+                <!-- Сортировка и управление -->
+                <div class="card shadow-sm p-3 mb-4 bg-white rounded">
+                    <div class="row align-items-center justify-content-between g-2">
+                        <div class="col-md-4">
+                            <span class="text-muted">Сортировка</span>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center gap-2 justify-content-md-end">
+                            <label class="text-nowrap text-muted small">Сортировка:</label>
+                            <select class="form-select form-select-sm w-auto">
+                                <option>Сначала популярные</option>
+                                <option>По цене (дешевле)</option>
+                                <option>По цене (дороже)</option>
+                                <option>По рейтингу</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-4">
+
+                    {% if not products %}
+                        <div class-"alert alert-info">Товары этой категории отсутствуют</div>
+                    {% else %}
+                        {% for product in products  %}
+                            <div class="col">
+                                <div class="card h-100 product-card shadow-sm position-relative">
+                                    <a href="{{ product.get_absolute_url }}">
+                                          <img src="{{ product.image.url }}"  class='card-img-top' alt="{{ product.name }}"style="height: 200px; object-fit: cover;">      
+                                    </a>
+
+                                    <div class="card-body d-flex flex-column">
+                                        
+                                        <h6 class="card-title fw-bold mb-2">
+                                            <a href="{{ product.get_absolute_url}}" class="text_decoration-none">{{ product.name }}</a>
+                                        </h6>
+                                        <div class="mb-2 text-warning small">
+                                            <p class="cart-text mt-auto">{{ product.price }} руб.</p> 
+                                        </div>
+                                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                                            <a href="{{ product.get_absolute_url}}" class="btn btn-outline-primary mt-2">Подробнее</a>   
+                                        </div>
+                                    </div>
+                                 </div>
+                            </div>
+                        {% endfor %}
+
+                    {% endif %}
+                    
+                    
+
+                </div>         
+			 </main> 
+			 
+			 </div> 
+		 </div> 
+{% endblock content %}

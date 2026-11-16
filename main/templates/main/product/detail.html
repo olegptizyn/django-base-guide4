@@ -1,0 +1,159 @@
+{% extends 'main/base.html' %}
+
+{% block title %} {{ product.name }} {% endblock %}
+
+
+{% block content %}
+<body class="bg-light">
+
+    <!-- Навигация (Хлебные крошки) -->
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Главная</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Электроника</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Смартфоны</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Смартфон X-Phone Pro</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Основной контент товара -->
+    <section class="container my-4">
+        <div class="card shadow-sm border-0 p-4">
+            <div class="row g-4">
+                
+                <!-- Левая колонка: Галерея изображений -->
+                <div class="col-md-6">
+                    <div class="d-flex flex-column align-items-center">
+                        <!-- Главное фото -->
+                        <div class="bg-white p-3 rounded mb-3 border w-100 text-center">
+                            <img src="{{ product.image.url }}" 
+                                 id="mainProductImg" 
+                                 class="img-fluid product-img-main rounded" 
+                                 alt="{{ product.name }}">
+                        </div>
+                        <!-- Миниатюры -->
+                        <div class="d-flex gap-2 justify-content-center" style="height: 80px;">
+                            <img src="{{ product.image.url }}" class="img-thumbnail product-thumb active  w-20" onclick="changeImage(this.src, this)" alt="Вид 1">
+                            <img src="{{ product.image.url }}" class="img-thumbnail product-thumb w-20" onclick="changeImage(this.src, this)" alt="Вид 2">
+                            <img src="{{ product.image.url }}" class="img-thumbnail product-thumb w-20" onclick="changeImage(this.src, this)" alt="Вид 3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Информация и покупка -->
+                <div class="col-md-6 d-flex flex-column justify-content-between">
+                    <div>
+                        <!-- Бренд и Артикул -->
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-secondary text-uppercase">Топ продаж</span>
+                            <small class="text-muted">Арт: 9834721</small>
+                        </div>
+                        
+                        <!-- Название товара -->
+                        <h1 class="h2 mb-2">{{ product.name }}</h1>
+                        
+                        <!-- Рейтинг -->
+                        <div class="d-flex align-items-center mb-3 rating-stars">
+                            <div class="me-2">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half text-warning"></i>
+                            </div>
+                            <span class="text-muted small">(4.7 из 5 на основе 124 отзывов)</span>
+                        </div>
+
+                        <!-- Цены -->
+                        <div class="mb-4">
+                            <span class="h1 text-danger fw-bold me-2">{{ product.price }} ₽</span>
+                        </div>
+
+                        <!-- Краткое описание -->
+                        <p class="text-secondary mb-4"> {{ product.description|linebreaks}}                             </p>
+
+                        <!-- Выбор параметров (Цвет) -->
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Цвет:</label>
+                            <div class="d-flex gap-2">
+                                <input type="radio" class="btn-check" name="colorOptions" id="color1" checked>
+                                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="color1">Темная ночь</label>
+
+                                <input type="radio" class="btn-check" name="colorOptions" id="color2">
+                                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="color2">Серебристый</label>
+
+                                <input type="radio" class="btn-check" name="colorOptions" id="color3">
+                                <label class="btn btn-outline-dark btn-sm rounded-pill px-3" for="color3">Золотой</label>
+                            </div>
+                        </div>
+
+                        <!-- Выбор параметров (Память) -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Встроенная память:</label>
+                            <div class="d-flex gap-2">
+                                <input type="radio" class="btn-check" name="storageOptions" id="storage1">
+                                <label class="btn btn-outline-secondary btn-sm" for="storage1">128 GB</label>
+
+                                <input type="radio" class="btn-check" name="storageOptions" id="storage2" checked>
+                                <label class="btn btn-outline-secondary btn-sm" for="storage2">256 GB</label>
+
+                                <input type="radio" class="btn-check" name="storageOptions" id="storage3">
+                                <label class="btn btn-outline-secondary btn-sm" for="storage3">512 GB</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Блок добавления в корзину -->
+                    <div class="bg-light p-3 rounded border">
+                        <div class="row g-3 align-items-center">
+                            <!-- Количество -->
+                            <div class="col-4 col-sm-3">
+                                <label for="quantity" class="form-label small text-muted mb-1">Кол-во:</label>
+                                <select class="form-select" id="quantity">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </div>
+                            <!-- Кнопки действия -->
+                            <div class="col-8 col-sm-9 d-flex gap-2 align-self-end">
+                                <button class="btn btn-primary w-100 py-2 fw-semibold">
+                                    <i class="bi bi-cart3 me-2"></i> В корзину
+                                </button>
+                                <button class="btn btn-outline-secondary py-2" title="Добавить в избранное">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Статус наличия -->
+                        <div class="mt-2 small text-success">
+                            <i class="bi bi-check-circle-fill me-1"></i> В наличии (готово к отправке)
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Вкладки: Описание, Характеристики, Отзывы -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="productTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active fw-semibold" id="description-tab" data-bs-toggle="tab" data-bs-target="#description-pane" type="button" role="tab">Описание</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-semibold" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs-pane" type="button" role="tab">Характеристики</button>
+                        </li>
+                    </ul>
+				</div>	
+			</div>		
+		</div>			
+	</section >
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body >
+
+{% endblock  %}
+					
